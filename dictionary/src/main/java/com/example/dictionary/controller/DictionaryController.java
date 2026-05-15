@@ -29,7 +29,7 @@ public class DictionaryController {
         Entry entry = this.dictionaryService.getWord(word);
         sw.stop();
 
-        long nanoSeconds = sw.getLastTaskTimeNanos();
+        long nanoSeconds = sw.lastTaskInfo().getTimeNanos();
         String message = new StringBuilder().append("Retrieved entry for [")
                                             .append(word)
                                             .append("] in ")
@@ -40,23 +40,7 @@ public class DictionaryController {
         return entry;
     }
 
-    @GetMapping("/getWordsStartingWith/{value}")
-    public List<Entry> getWordsStartingWith(@PathVariable String value) {
-        StopWatch sw = new StopWatch();
-        sw.start();
-        List<Entry> entries = this.dictionaryService.getWordsStartingWith(value);
-        sw.stop();
-
-        long nanoSeconds = sw.getLastTaskTimeNanos();
-        String message = new StringBuilder().append("Retrieved entries for words starting with [")
-                .append(value)
-                .append("] in ")
-                .append(nanoSeconds / 1000000.0)
-                .append("ms")
-                .toString();
-        logger.info(message);
-        return entries;
-    }
+    GET http://localhost:8080/getWordsEndingWith/ing;
 
     @GetMapping("/getWordsThatContain/{value}")
     public List<Entry> getWordsThatContain(@PathVariable String value) {
@@ -65,7 +49,7 @@ public class DictionaryController {
         List<Entry> entries = this.dictionaryService.getWordsThatContain(value);
         sw.stop();
 
-        long nanoSeconds = sw.getLastTaskTimeNanos();
+        long nanoSeconds = sw.lastTaskInfo().getTimeNanos();
         String message = new StringBuilder().append("Retrieved entries for words that contain [")
                 .append(value)
                 .append("] in ")
@@ -83,7 +67,7 @@ public class DictionaryController {
         List<Entry> entries = this.dictionaryService.getWordsThatContainConsecutiveDoubleLetters();
         sw.stop();
 
-        long nanoSeconds = sw.getLastTaskTimeNanos();
+        long nanoSeconds = sw.lastTaskInfo().getTimeNanos();
         String message = new StringBuilder().append("Retrieved entries for words that contain ")
                 .append("double consecutive letters in ")
                 .append(nanoSeconds / 1000000.0)
